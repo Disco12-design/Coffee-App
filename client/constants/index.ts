@@ -1,11 +1,11 @@
 export const COLORS = {
-  primary: "#4A2C1D",     // Rich coffee brown
-  secondary: "#8B5A3C",   // Caramel brown
-  background: "#FFFDF9",  // Warm off-white
-  surface: "#F6F0E8",     // Light beige for cards
-  accent: "#D4A574",      // Coffee crema gold
-  border: "#E7DDD1",      // Soft beige border
-  error: "#D64545",       // Error red
+  primary: "#4A2C1D",     
+  secondary: "#8B5A3C",   
+  background: "#FFFDF9",  
+  surface: "#F6F0E8",    
+  accent: "#D4A574",      
+  border: "#E7DDD1",     
+  error: "#D64545",       
 };
 
 

@@ -8,11 +8,11 @@ export default function TabLayout() {
     <Tabs
       screenOptions={{
         headerShown: false,
-        tabBarInactiveTintColor: COLORS.background,
-        tabBarActiveTintColor: COLORS.accent, 
+        tabBarInactiveTintColor: "#4A2C1D",
+        tabBarActiveTintColor: "#D4A574", 
         tabBarShowLabel: true,
         tabBarStyle: {
-          backgroundColor: COLORS.primary,
+          // backgroundColor: #FFFDF9,
           borderTopWidth: 1,
           borderTopColor: "#EBECF0",
           height: 70,
@@ -34,26 +34,6 @@ export default function TabLayout() {
         }}
       />
 
-      {/* Menu / Shop */}
-     <Tabs.Screen
-  name="shop"
-  options={{
-    title: "Shop",
-    tabBarIcon: ({ color, focused }) => (
-      <View className="relative">
-        <MaterialCommunityIcons
-          name={focused ? "coffee" : "coffee-outline"}
-          size={28}
-          color={COLORS.accent}
-        />
-
-        {/* Notification Dot */}
-        <View className="absolute -top-2 -right-2 h-3 w-3 rounded-full bg-accent" />
-      </View>
-    ),
-  }}
-/>
-
       {/* Favorites */}
       <Tabs.Screen
         name="favorite"
@@ -61,6 +41,19 @@ export default function TabLayout() {
           tabBarIcon: ({ color, focused }) => (
             <Ionicons
               name={focused ? "heart" : "heart-outline"}
+              size={26}
+              color={COLORS.accent}
+            />
+          ),
+        }}
+      />
+
+        <Tabs.Screen
+        name="cart"
+        options={{
+          tabBarIcon: ({ color, focused }) => (
+            <Ionicons
+              name={focused ? "home" : "home-outline"}
               size={26}
               color={COLORS.accent}
             />
