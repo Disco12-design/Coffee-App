@@ -31,17 +31,11 @@ export interface Product {
           }
     ratings: {
         average: number;
-        count: number;
+        count?: number;
     };
 
     tag? :string;
-    isFeatured: boolean;
-    isActive: boolean;
-    createdAt: string;
-
-
 }
-
 export type ProductCardProps = {
     product: Product;
 };

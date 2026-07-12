@@ -54,7 +54,7 @@ export default function ProductCard({ product }: ProductCardProps) {
         <View className="p-3">
           <View className="flex-row gap-2 items-center">
             <Ionicons name="star" size={16} color={"#FFD700"} />
-            <Text className="text-black font-bold text-sm">4.6</Text>
+            <Text className="text-black font-bold text-sm">{product.ratings.average.toFixed(1)}</Text>
             <Text
               className="text-sm font-medium mb-1 flex-1"
               numberOfLines={1}
@@ -71,4 +71,4 @@ export default function ProductCard({ product }: ProductCardProps) {
       </TouchableOpacity>
     </Link>
   );
-}
+}  

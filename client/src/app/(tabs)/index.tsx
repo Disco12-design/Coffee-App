@@ -10,11 +10,10 @@ import { ProductCardProps } from "../../../constants/types";
 
 const { width } = Dimensions.get("window");
 
-export default function Home({product}:ProductCardProps) {
+export default function Home() {
   const [activeBannerIndex, setActiveBannerIndex] = useState(0);
   const [selectedCategory, setSelectedCategory] = useState(2);
   const [loading, setLoading] = useState(false);
-
   return (
     <SafeAreaView className="flex-1 bg-orange-100" edges={["top"]}>
       <Header showMenu showCart showLogo />
