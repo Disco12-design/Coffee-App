@@ -4,16 +4,15 @@ import { ProductCardProps } from "../constants/types";
 import { Link } from "expo-router";
 import { Ionicons } from "@expo/vector-icons";
 import { COLORS } from "../constants";
-import { ImageSourcePropType } from "react-native";
+import { useWishlist } from "../context/WishlistContext";
 
-// import { useWishlist } from "../hooks/useWishlist"; // uncomment once you build this
 
 export default function ProductCard({ product }: ProductCardProps) {
-  // const { toggleWishlist, isInWishlist } = useWishlist();
-  // const isLiked = isInWishlist(product._id);
+  const { toggleWishlist, isInWishlist } = useWishlist();
+  const isLiked = isInWishlist(product.id);
 
   return (
-  <Link href={`/product/${product.id}`} asChild>
+    <Link href={`/product/${product.id}`} asChild>
       <TouchableOpacity
         className="w-[48%] mb-4 bg-white rounded-lg overflow-hidden"
         onPress={(e) => {
@@ -22,30 +21,34 @@ export default function ProductCard({ product }: ProductCardProps) {
       >
         <View className="relative h-56">
           <Image
-            source={ product.image[0] }
+            source={product.image[0]}
             className="w-full h-full"
             resizeMode="cover"
           />
 
-          {/* favorite icon - disabled until wishlist logic exists */}
+          {/* Favorite Icon */}
           <TouchableOpacity
-            className="absolute top-1 right-2 py-2 ml-4 bg-white rounded-full z-5 p-2"
+            className="absolute top-2 right-2 bg-white rounded-full p-2"
             onPress={(e) => {
               e.stopPropagation();
-              // toggleWishlist(product); // enable once useWishlist is built
+              toggleWishlist(product);
             }}
           >
             <Ionicons
-              name={"heart-outline"}
+              name={isLiked ? "heart" : "heart-outline"}
               size={20}
-              color={COLORS.primary}
+              color={isLiked ? COLORS.error : COLORS.primary}
             />
           </TouchableOpacity>
 
-          {product.isFeatured && (
-            <View className="absolute top-2 left-2 rounded bg-black/40 py-1 px-2">
-              <Text className="text-white text-xs font-bold uppercase">
-                Featured
+          {/* Product Tag */}
+          {product.tag && (
+            <View
+              className="absolute top-2 left-2 px-2 py-1 rounded-full"
+              style={{ backgroundColor: COLORS.primary }}
+            >
+              <Text className="text-white text-xs font-semibold">
+                {product.tag}
               </Text>
             </View>
           )}
@@ -53,8 +56,12 @@ export default function ProductCard({ product }: ProductCardProps) {
 
         <View className="p-3">
           <View className="flex-row gap-2 items-center">
-            <Ionicons name="star" size={16} color={"#FFD700"} />
-            <Text className="text-black font-bold text-sm">{product.ratings.average.toFixed(1)}</Text>
+            <Ionicons name="star" size={16} color="#FFD700" />
+
+            <Text className="text-black font-bold text-sm">
+              {product.ratings.average.toFixed(1)}
+            </Text>
+
             <Text
               className="text-sm font-medium mb-1 flex-1"
               numberOfLines={1}
@@ -62,6 +69,7 @@ export default function ProductCard({ product }: ProductCardProps) {
               {product.name}
             </Text>
           </View>
+
           <View className="flex-row justify-center">
             <Text className="font-bold text-gray-600">
               R{product.price.toFixed(2)}
@@ -71,4 +79,4 @@ export default function ProductCard({ product }: ProductCardProps) {
       </TouchableOpacity>
     </Link>
   );
-}  
+}

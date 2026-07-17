@@ -24,11 +24,7 @@ export interface Product {
     comparePrice?: number;
     image: ImageSourcePropType[]
     sizes?: string[];
-    category:
-        | {
-              _id: string;
-              name: string;
-          }
+    
     ratings: {
         average: number;
         count?: number;

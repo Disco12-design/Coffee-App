@@ -108,3 +108,8 @@ export const POPULAR = [
     sizes: ["S", "M", "L"],
   },
 ];
+
+export const dummyWishlist = [
+  POPULAR[0],
+  POPULAR[2],
+]

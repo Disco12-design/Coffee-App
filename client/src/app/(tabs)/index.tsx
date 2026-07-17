@@ -161,10 +161,13 @@ export default function Home() {
             // {/*after loading the info the info shows below*/}
           ) : (
             <View className='mt-5 flex-row flex-wrap justify-between'>
+              
               {POPULAR.map((product) => (
+                
                 <ProductCard
                   key={product.id}
                   product={product}
+
                 />
               ))}
             </View>
