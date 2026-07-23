@@ -28,7 +28,7 @@ export interface Product {
         average: number;
         count?: number;
     };
-    category: String;
+    category: number;
     tag? :string;
 }
 

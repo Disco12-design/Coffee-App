@@ -100,8 +100,7 @@ export default function Home() {
               Categories
             </Text>
             <TouchableOpacity onPress={() => router.push('/product/shop')} >
-               <Text className='font- text-base mr-2' style={{color: COLORS.accent}}> 
-              See Menu
+               <Text className='font-medium text-base mr-2' style={{color: COLORS.accent}}>               See Menu
             </Text>
             </TouchableOpacity>
           </View>

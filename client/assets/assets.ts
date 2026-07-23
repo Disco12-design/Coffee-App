@@ -84,8 +84,7 @@ export const POPULAR = [
     ratings: {
       average: 4.2,
     },
-    category: "Iced-Latte",
-    tag: "Fan Favorite",
+    category: 3,    tag: "Fan Favorite",
     sizes: ["S", "M", "L"],
   },
   {
