@@ -6,7 +6,7 @@ import { BANNER, POPULAR } from "@/assets/assets";
 import {  CATEGORY } from "@/assets/assets";
 import { COLORS } from "../../../constants";
 import ProductCard from "../../../components/ProductCard";
-import { ProductCardProps } from "../../../constants/types";
+import { useRouter } from "expo-router";
 
 const { width } = Dimensions.get("window");
 
@@ -14,6 +14,7 @@ export default function Home() {
   const [activeBannerIndex, setActiveBannerIndex] = useState(0);
   const [selectedCategory, setSelectedCategory] = useState(2);
   const [loading, setLoading] = useState(false);
+  const router = useRouter()
   return (
     <SafeAreaView className="flex-1 bg-orange-100" edges={["top"]}>
       <Header showMenu showCart showLogo />
@@ -92,14 +93,17 @@ export default function Home() {
         </View>
 
         
+        {/*category section */}
       <View className='mt-8'>
           <View className='flex-row justify-between items-center mb-4'>
             <Text className='text-xl font-bold text-primary'>
               Categories
             </Text>
+            <TouchableOpacity onPress={() => router.push('/product/shop')} >
                <Text className='font- text-base mr-2' style={{color: COLORS.accent}}> 
-              See All
+              See Menu
             </Text>
+            </TouchableOpacity>
           </View>
         </View>
 
@@ -115,8 +119,7 @@ export default function Home() {
         onPress={() => setSelectedCategory(cat.id)}
         className="mr-4 items-center"
       >
-        <View
-          className="w-20 h-20 rounded-xl justify-center items-center"
+        <View className="w-20 h-20 rounded-xl justify-center items-center"
           style={{
             backgroundColor:
               selectedCategory === cat.id
@@ -153,17 +156,19 @@ export default function Home() {
 
   <View className="flex-row justify-between mt-5">
     <Text className="font-bold text-xl"> Popular</Text>
-     <Text  className="mr-3" style={{color:COLORS.accent}}>See All</Text>
+    <TouchableOpacity onPress={()=> router.push('/product/shop')}>
+     <Text  className="mr-3" style={{color:COLORS.accent}}>See Menu</Text>
+     </TouchableOpacity>
   </View>
-   <View>
-   {loading ? (
+   <View >
+   {loading ?  (
             <ActivityIndicator size={'large'}  color={COLORS.primary}  />
-            // {/*after loading the info the info shows below*/}
+            
           ) : (
             <View className='mt-5 flex-row flex-wrap justify-between'>
               
-              {POPULAR.map((product) => (
-                
+              {POPULAR.slice(0, 4).map((product) => (
+      
                 <ProductCard
                   key={product.id}
                   product={product}

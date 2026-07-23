@@ -47,7 +47,7 @@ export default function TabLayout() {
           ),
         }}
       />
-
+      {/* Cart */}
       <Tabs.Screen
         name="cart"
         options={{
@@ -59,7 +59,8 @@ export default function TabLayout() {
             />
           ),
         }}
-      />      {/* Profile */}
+      />      
+      {/* Profile */}
       <Tabs.Screen
         name="profile"
         options={{

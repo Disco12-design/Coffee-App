@@ -6,11 +6,16 @@ import Toast from "react-native-toast-message";
 export default function RootLayout() {
   return (
     <WishlistProvider>
-    <Stack
+      <>
+      <Stack
       screenOptions={{
         headerShown: false,
       }}
     />
+    <Toast/>
+      </>
+    
+
     </WishlistProvider>
   );
 }

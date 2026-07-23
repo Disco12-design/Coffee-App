@@ -24,14 +24,15 @@ export interface Product {
     comparePrice?: number;
     image: ImageSourcePropType[]
     sizes?: string[];
-    
     ratings: {
         average: number;
         count?: number;
     };
-
+    category: String;
     tag? :string;
 }
+
+
 export type ProductCardProps = {
     product: Product;
 };
