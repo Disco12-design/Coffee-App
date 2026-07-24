@@ -64,7 +64,7 @@ export default function Home() {
                   {banner.subtitle}
                 </Text>
 
-                <TouchableOpacity className="mt-10 bg-white py-2 px-4 self-start rounded-full">
+                <TouchableOpacity className="mt-10 bg-white py-2 px-4 self-start rounded-full" onPress={()=> router.push('/product/shop')}>
                   <Text
                     className="text-xl font-medium"
                     style={{ color: COLORS.accent }}
@@ -140,7 +140,7 @@ export default function Home() {
             color:
               selectedCategory === cat.id
                 ? COLORS.secondary
-                : "#555",
+                : COLORS.primary
           }}
         >
           {cat.name}

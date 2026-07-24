@@ -1,325 +1,129 @@
-// import { dummyCart } from "@/assets/assets";
-// import { Product } from "@/constants/types";
+import { dummyCart} from "@/assets/assets";
+import { Product } from "../constants/types";
+import {createContext,ReactNode,useContext,useEffect,useState,} from "react";
 
-// // React hooks and utilities
-// import {createContext, ReactNode, useContext, useEffect,useState} from "react";
+export type CartItem = {
+  id: string;
+  productId: string;
+  product: Product;
+  quantity: number;
+  size: string;
+  price: number;
+};
 
-// /*
-// |--------------------------------------------------------------------------
-// | CartItem Type
-// |--------------------------------------------------------------------------
-// | This defines the structure of a single cart item.
-// |
-// | Every product added to cart will follow this format.
-// */
+type CartContextType = {
+  cartItems: CartItem[];
 
-// export type CartItem = {
-//   id: string; // unique cart item id
+  addToCart: (
+    product: Product,
+    size: string
+  ) => Promise<void>;
 
-//   productId: string; // product database id
+  removeFromCart: (
+    productId: string,
+    size: string
+  ) => Promise<void>;
 
-//   product: Product; // full product object
+  updateQuantity: (
+    productId: string,
+    quantity: number,
+    size: string
+  ) => Promise<void>;
 
-//   quantity: number; // number of products added
+  clearCart: () => Promise<void>;
 
-//   size: string; // selected product size
+  cartTotal: number;
+  itemCount: number;
+  isLoading: boolean;
+};
 
-//   price: number; // product price
-// };
+const CartContext = createContext<CartContextType | undefined>(
+  undefined
+);
 
-// /*
-// |--------------------------------------------------------------------------
-// | CartContextType
-// |--------------------------------------------------------------------------
-// | Defines everything that will be available globally
-// | inside the Cart Context.
-// */
+export function CartProvider({
+  children,
+}: {
+  children: ReactNode;
+}) {
+  const [cartItems, setCartItems] = useState<CartItem[]>([]);
+  const [isLoading, setIsLoading] = useState(false);
+  const [cartTotal, setCartTotal] = useState(0);
 
-// type CartContextType = {
-  
-//   // all cart products
-//   cartItems: CartItem[];
+  const fetchCart = async () => {
+    setIsLoading(true);
 
-//   // add product to cart
-//   addToCart: (
-//     product: Product,
-//     size: string
-//   ) => Promise<void>;
+    const serverCart = dummyCart;
 
-//   // remove product from cart
-//   removeFromCart: (
-//     productId: string,
-//     size: string
-//   ) => Promise<void>;
+    const mappedItems: CartItem[] = serverCart.items.map(
+      (item: any) => ({
+        id: item.product.id,
+        productId: item.product.id,
+        product: item.product,
+        quantity: item.quantity,
+        size: item?.size || "M",
+        price: item.price,
+      })
+    );
 
-//   // update product quantity
-//   updateQuantity: (
-//     productId: string,
-//     quantity: number,
-//     size: string
-//   ) => Promise<void>;
+    setCartItems(mappedItems);
+    setCartTotal(serverCart.totalAmount);
+    setIsLoading(false);
+  };
 
-//   // remove all products from cart
-//   clearCart: () => Promise<void>;
+  useEffect(() => {
+    fetchCart();
+  }, []);
 
-//   // total cart price
-//   cartTotal: number;
+  const addToCart = async (
+    product: Product,
+    size: string
+  ) => {};
 
-//   // total number of items
-//   itemCount: number;
+  const removeFromCart = async (
+    productId: string,
+    size: string
+  ) => {};
 
-//   // loading state
-//   isLoading: boolean;
-// };
+  const updateQuantity = async (
+    productId: string,
+    quantity: number,
+    size: string = "M"
+  ) => {};
 
-// /*
-// |--------------------------------------------------------------------------
-// | Creating Cart Context
-// |--------------------------------------------------------------------------
-// | This creates a global cart context.
-// |
-// | "undefined" helps us later check if provider exists.
-// */
+  const clearCart = async () => {};
 
-// const CartContext = createContext<CartContextType | undefined>(
-//   undefined
-// );
+  const itemCount = cartItems.reduce(
+    (sum, item) => sum + item.quantity,
+    0
+  );
 
-// /*
-// |--------------------------------------------------------------------------
-// | Cart Provider Component
-// |--------------------------------------------------------------------------
-// | Wraps the app and gives all child components
-// | access to cart data and cart functions.
-// */
+  return (
+    <CartContext.Provider
+      value={{
+        cartItems,
+        addToCart,
+        removeFromCart,
+        updateQuantity,
+        clearCart,
+        cartTotal,
+        itemCount,
+        isLoading,
+      }}
+    >
+      {children}
+    </CartContext.Provider>
+  );
+}
 
-// export function CartProvider({
-//   children,
-// }: {
-//   children: ReactNode;
-// }) {
+export function useCart() {
+  const context = useContext(CartContext);
 
-//   /*
-//   --------------------------------------------------------------------------
-//   | cartItems State
-//   --------------------------------------------------------------------------
-//   | Stores all products inside cart.
-//   */
+  if (context === undefined) {
+    throw new Error(
+      "useCart must be used within a CartProvider"
+    );
+  }
 
-//   const [cartItems, setCartItems] = useState<CartItem[]>([]);
-
-//   /*
-//   --------------------------------------------------------------------------
-//   | isLoading State
-//   --------------------------------------------------------------------------
-//   | Used while fetching cart data.
-//   */
-
-//   const [isLoading, setIsLoading] = useState(false);
-
-//   /*
-//   --------------------------------------------------------------------------
-//   | cartTotal State
-//   --------------------------------------------------------------------------
-//   | Stores total cart price.
-//   */
-
-//   const [cartTotal, setCartTotal] = useState(0);
-
-//   /*
-//   --------------------------------------------------------------------------
-//   | fetchCart()
-//   --------------------------------------------------------------------------
-//   | Simulates fetching cart data from backend/API.
-//   |
-//   | Currently using dummy data.
-//   */
-
-//   const fetchCart = async () => {
-
-//     // start loading
-//     setIsLoading(true);
-
-//     // dummy backend response
-//     const serverCart = dummyCart;
-
-//     /*
-//     ------------------------------------------------------------------------
-//     | Mapping Backend Data
-//     ------------------------------------------------------------------------
-//     | Converts backend cart structure into frontend CartItem format.
-//     */
-
-//     const mappedItems: CartItem[] = serverCart.items.map(
-//       (item: any) => ({
-        
-//         // unique id
-//         id: item.product._id,
-
-//         // product id
-//         productId: item.product._id,
-
-//         // full product object
-//         product: item.product,
-
-//         // selected quantity
-//         quantity: item.quantity,
-
-//         // selected size
-//         size: item?.size || "M",
-
-//         // product price
-//         price: item.price,
-//       })
-//     );
-
-//     // saving mapped products into cart
-//     setCartItems(mappedItems);
-
-//     // saving total cart amount
-//     setCartTotal(serverCart.totalAmount);
-
-//     // stop loading
-//     setIsLoading(false);
-//   };
-
-//   /*
-//   --------------------------------------------------------------------------
-//   | useEffect()
-//   --------------------------------------------------------------------------
-//   | Runs once when app/component loads.
-//   | Automatically fetches cart data.
-//   */
-
-//   useEffect(() => {
-//     fetchCart();
-//   }, []);
-
-//   /*
-//   --------------------------------------------------------------------------
-//   | addToCart()
-//   --------------------------------------------------------------------------
-//   | Adds a new product into cart.
-//   |
-//   | Parameters:
-//   | - product -> product object
-//   | - size    -> selected size
-//   */
-
-//   const addToCart = async (
-//     product: Product,
-//     size: string
-//   ) => {};
-
-//   /*
-//   --------------------------------------------------------------------------
-//   | removeFromCart()
-//   --------------------------------------------------------------------------
-//   | Removes a product from cart using:
-//   | - product id
-//   | - size
-//   */
-
-//   const removeFromCart = async (
-//     productId: string,
-//     size: string
-//   ) => {};
-
-//   /*
-//   --------------------------------------------------------------------------
-//   | updateQuantity()
-//   --------------------------------------------------------------------------
-//   | Updates the quantity of a product already in cart.
-//   */
-
-//   const updateQuantity = async (
-//     productId: string,
-//     quantity: number,
-//     size: string = "M"
-//   ) => {};
-
-//   /*
-//   --------------------------------------------------------------------------
-//   | clearCart()
-//   --------------------------------------------------------------------------
-//   | Removes all products from cart.
-//   */
-
-//   const clearCart = async () => {};
-
-//   /*
-//   --------------------------------------------------------------------------
-//   | itemCount
-//   --------------------------------------------------------------------------
-//   | Calculates total number of items inside cart.
-//   |
-//   | Example:
-//   | Product A = 2
-//   | Product B = 1
-//   |
-//   | Total = 3
-//   */
-
-//   const itemCount = cartItems.reduce(
-//     (sum, item) => sum + item.quantity,
-//     0
-//   );
-
-//   /*
-//   --------------------------------------------------------------------------
-//   | Provider Return
-//   --------------------------------------------------------------------------
-//   | Makes cart data/functions available globally.
-//   */
-
-//   return (
-//     <CartContext.Provider
-//       value={{
-//         cartItems,
-//         addToCart,
-//         removeFromCart,
-//         updateQuantity,
-//         clearCart,
-//         cartTotal,
-//         itemCount,
-//         isLoading,
-//       }}
-//     >
-//       {children}
-//     </CartContext.Provider>
-//   );
-// }
-
-// /*
-// |--------------------------------------------------------------------------
-// | useCart() Custom Hook
-// |--------------------------------------------------------------------------
-// | Makes accessing cart context easier.
-// |
-// | Example:
-// | const { cartItems } = useCart()
-// */
-
-// export function useCart() {
-
-//   // getting context data
-//   const context = useContext(CartContext);
-
-//   /*
-//   --------------------------------------------------------------------------
-//   | Safety Check
-//   --------------------------------------------------------------------------
-//   | Prevents using useCart outside CartProvider.
-//   */
-
-//   if (context === undefined) {
-//     throw new Error(
-//       "useCart must be used within a CartProvider"
-//     );
-//   }
-
-//   // return cart data/functions
-//   return context;
-// }
-
-// // we also have the code in the _layout.tsx in the(tabs folder)
+  return context;
+}

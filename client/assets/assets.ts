@@ -367,4 +367,25 @@ export const POPULAR = [
 
 export const dummyWishlist = [POPULAR[0], POPULAR[2]];
 
+export const dummyCart = {
+  items: [
+    {
+      product: POPULAR[4],
+      quantity: 2,
+      size: "M",
+      price: POPULAR[4].price,
+    },
+    {
+      product: POPULAR[6],
+      quantity: 1,
+      size: "L",
+      price: POPULAR[6].price,
+    },
+  ],
+
+  totalAmount:
+    POPULAR[4].price * 2 +
+    POPULAR[6].price,
+};
+
 

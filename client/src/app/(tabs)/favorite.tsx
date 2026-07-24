@@ -13,7 +13,7 @@ export default function favorite() {
   const router = useRouter();
   return (
     <SafeAreaView className="flex-1 bg-orange-100" edges={["top"]}>
-      <Header title="Favorite" />
+      <Header title="Favorite" showCart />
 
       {wishlist.length > 0 ? (
         <ScrollView
