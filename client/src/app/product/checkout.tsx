@@ -1,4 +1,10 @@
-import { View,Text,ActivityIndicator,ScrollView,TouchableOpacity,} from "react-native";
+import {
+  View,
+  Text,
+  ActivityIndicator,
+  ScrollView,
+  TouchableOpacity,
+} from "react-native";
 import React, { useEffect, useState } from "react";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { useCart } from "../../../context/CartContext";
@@ -71,7 +77,9 @@ export default function Checkout() {
       <Header title="checkout" showBack />
       <ScrollView className="flex-1 px-5  mt-6">
         {/*Address section*/}
-        <Text className="font-bold text-xl " style={{color:COLORS.primary}}>Shipping Address</Text>
+        <Text className="font-bold text-xl " style={{ color: COLORS.primary }}>
+          Shipping Address
+        </Text>
         {selectedAddress ? (
           <View className="bg-white mt-5 rounded-xl border-2 ">
             <View className="flex-row justify-between mb-3 items-center ml-4">
@@ -95,20 +103,25 @@ export default function Checkout() {
         ) : (
           <TouchableOpacity
             onPress={() => router.push("/addresses")}
-            className="bg-white items-center p-6 mt-6 py-4 px-6 rounded-full border2 border-gray-900"
+            className="bg-white items-center mt-6 py-4 px-6 rounded-full border-2 border-gray-900"
           >
             <Text className="font-bold text-xl">Add Address</Text>
           </TouchableOpacity>
         )}
 
         {/*payment on delivery */}
-        <Text className="font-bold text-xl mt-5 " style={{color:COLORS.primary}}>Payment</Text>
+        <Text
+          className="font-bold text-xl mt-5 "
+          style={{ color: COLORS.primary }}
+        >
+          Payment
+        </Text>
 
         <TouchableOpacity
           onPress={() => setPaymentMethod("cash")}
-          className={`bg-white p-4 rounded-xl mb-4 shadow-sm flex-row items-center border-2 gap-3 ${paymentMethod === "cash" ? "border-primary" : "border-transparent"}`}
+          className={`bg-white p-4 rounded-xl mb-4 shadow-sm flex-row items-center border-2 gap-3 ${paymentMethod === "cash" ? "border-primary" : "border-accent"}`}
         >
-          <Ionicons name="cash-outline" size={20} />
+          <Ionicons name="cash-outline" size={20} color={(COLORS.accent)} />
           <View className="flex-1 mt-3">
             <Text className="text-base font-bold ">Cash on delivery</Text>
             <Text className="text-xs font-light">
@@ -116,7 +129,7 @@ export default function Checkout() {
             </Text>
           </View>
           {paymentMethod === "cash" && (
-            <Ionicons name="checkmark-circle" size={25} />
+            <Ionicons name="checkmark-circle" size={25} color={(COLORS.accent)}  />
           )}
         </TouchableOpacity>
 
@@ -125,13 +138,13 @@ export default function Checkout() {
           onPress={() => setPaymentMethod("stripe")}
           className={`bg-white p-4 rounded-xl mb-4 shadow-sm flex-row items-center border-2 gap-3 ${paymentMethod === "stripe" ? "border-primary" : "border-transparent"}`}
         >
-          <Ionicons name="card-outline" size={20} />
+          <Ionicons name="card-outline" size={20} color={(COLORS.accent)}/>
           <View className="flex-1 mt-3">
             <Text className="text-base font-bold ">Pay with card</Text>
             <Text className="text-xs font-light">Credit or debit card</Text>
           </View>
           {paymentMethod === "stripe" && (
-            <Ionicons name="checkmark-circle" size={25} />
+            <Ionicons name="checkmark-circle" size={25} color={(COLORS.accent)} />
           )}
         </TouchableOpacity>
 
@@ -160,14 +173,26 @@ export default function Checkout() {
           </View>
 
           <TouchableOpacity
-            className={`bg-orange-900 py-3 px-2 flex-1 items-center rounded-xl ${loading ? "bg-gray-400" : "bg-primary"}`}
+            className={`py-3 px-2 items-center rounded-xl mt-4 ${
+              loading ? "bg-gray-400" : "bg-primary"
+            }`}
             onPress={handlePlaceOrder}
             disabled={loading}
           >
             {loading ? (
               <ActivityIndicator color={COLORS.accent} />
             ) : (
-              <Text className="text-background text-xl" style={{color:COLORS.surface}}>Place order</Text>
+              <View className="w-full items-center">
+                <Text
+                  className="w-full py-4 text-center text-xl font-semibold rounded-2xl"
+                  style={{
+                    backgroundColor: COLORS.secondary,
+                    color: COLORS.surface,
+                  }}
+                >
+                  Place Order
+                </Text>
+              </View>
             )}
           </TouchableOpacity>
         </View>
