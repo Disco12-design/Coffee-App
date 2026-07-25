@@ -57,7 +57,7 @@ export function CartProvider({
 
     const mappedItems: CartItem[] = serverCart.items.map(
       (item: any) => ({
-        id: item.product.id,
+        id: `${item.product.id}:${item.size ?? "M"}`,
         productId: item.product.id,
         product: item.product,
         quantity: item.quantity,
