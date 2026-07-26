@@ -30,7 +30,6 @@ export default function Checkout() {
     const addressList = dummyAddress;
 
     if (addressList.length > 0) {
-      // find default address
       const def = addressList.find((a: any) => a.isDefault) || addressList[0];
       setSelectedAddress(def as Address);
     }
@@ -86,7 +85,7 @@ export default function Checkout() {
               <Text className="font-bold ml-2  text-slate-900">
                 {selectedAddress.type}
               </Text>
-              <TouchableOpacity onPress={() => router.push("/addresses")}>
+              <TouchableOpacity onPress={() => router.push("/address/address")}>
                 <Text className="text-accent mr-2">Change Address</Text>
               </TouchableOpacity>
             </View>
@@ -102,7 +101,7 @@ export default function Checkout() {
           </View>
         ) : (
           <TouchableOpacity
-            onPress={() => router.push("/addresses")}
+            onPress={() => router.push("/address/address")}
             className="bg-white items-center mt-6 py-4 px-6 rounded-full border-2 border-gray-900"
           >
             <Text className="font-bold text-xl">Add Address</Text>
@@ -169,7 +168,7 @@ export default function Checkout() {
           {/*total of order*/}
           <View className=" p-2 rounded-xl flex-row justify-between">
             <Text className="font-extrabold text-xl">Total</Text>
-            <Text className="font-extrabold text-xl">R{total.toFixed(2)}</Text>
+            <Text className="font-extrabold text-xl" style={{color:COLORS.accent}}>R{total.toFixed(2)}</Text>
           </View>
 
           <TouchableOpacity
