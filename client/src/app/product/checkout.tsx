@@ -1,13 +1,8 @@
-import {
-  View,
-  Text,
-  ActivityIndicator,
-  ScrollView,
-  TouchableOpacity,
-} from "react-native";
+import {View,Text,ActivityIndicator,ScrollView,TouchableOpacity,} from"react-native";
 import React, { useEffect, useState } from "react";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { useCart } from "../../../context/CartContext";
+import { useOrders } from "../../../context/OrderContext";
 import { useRouter } from "expo-router";
 import { Address } from "../../../constants/types";
 import { dummyAddress } from "@/assets/assets";
@@ -17,7 +12,8 @@ import Header from "../../../components/Header";
 import { Ionicons } from "@expo/vector-icons";
 
 export default function Checkout() {
-  const { cartTotal } = useCart();
+  const { cartTotal, cartItems } = useCart();
+  const { placeOrder } = useOrders();
   const router = useRouter();
   const [loading, setLoading] = useState(false);
   const [pageLoading, setPageLoading] = useState(true);
@@ -54,9 +50,15 @@ export default function Checkout() {
         text2: "Stripe not implemented yet ",
       });
 
-    //cash on delivery
+    if (cartItems.length === 0) {
+      Toast.show({ type: "error", text1: "Your cart is empty" });
+      return;
+    }
 
-    router.replace("/orders");
+    setLoading(true);
+    placeOrder(cartItems, selectedAddress, shipping);
+    setLoading(false);
+    router.replace("/orders/order");
   };
 
   useEffect(() => {
@@ -93,7 +95,7 @@ export default function Checkout() {
               <Text className="font-light leading-5 gap-4">
                 {selectedAddress.street}, {selectedAddress.city}
                 {"\n"}
-                {selectedAddress.state}, {selectedAddress.zipCode}
+                {selectedAddress.province}, {selectedAddress.zipCode}
                 {"\n"}
                 {selectedAddress.country}
               </Text>

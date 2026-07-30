@@ -101,7 +101,7 @@ export default function shop() {
         contentContainerStyle={{ paddingBottom: 40 }}
         showsVerticalScrollIndicator={false}
       >
-        <View className="">
+        <View>
           {loading ? (
             <ActivityIndicator size="large" color={COLORS.primary} className="top-72" />
           ) : filteredProducts.length === 0 ? (
