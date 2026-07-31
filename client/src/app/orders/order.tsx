@@ -1,12 +1,14 @@
-import { FlatList, Image, Text, View } from "react-native";
+import { FlatList, Image, Pressable, Text, View } from "react-native";
 import React from "react";
 import { SafeAreaView } from "react-native-safe-area-context";
 import Header from "../../../components/Header";
 import { useOrders } from "../../../context/OrderContext";
 import { COLORS } from "../../../constants";
+import { useRouter } from "expo-router";
 
 export default function OrderScreen() {
   const { orders } = useOrders();
+  const router = useRouter();
 
   return (
     <SafeAreaView className="flex-1 bg-orange-100">
@@ -22,7 +24,10 @@ export default function OrderScreen() {
           </View>
         }
         renderItem={({ item }) => (
-          <View className="rounded-2xl bg-white p-4">
+          <Pressable
+            onPress={() => router.push(`/orders/${item._id}` as never)}
+            className="rounded-2xl bg-white p-4"
+          >
             <View className="mb-3 flex-row items-center justify-between">
               <View>
                 <Text className="font-bold text-base">{item.orderNumber}</Text>
@@ -67,7 +72,7 @@ export default function OrderScreen() {
                 R{item.totalAmount.toFixed(2)}
               </Text>
             </View>
-          </View>
+          </Pressable>
         )}
       />
     </SafeAreaView>
