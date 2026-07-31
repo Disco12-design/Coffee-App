@@ -6,14 +6,12 @@
     "orientation": "portrait",
     "scheme": "client",
     "userInterfaceStyle": "automatic",
-  
     "android": {
       "predictiveBackGestureEnabled": false
     },
     "web": {
       "output": "static",
-        "bundler": "metro"
-
+      "bundler": "metro"
     },
     "plugins": [
       "expo-router",
@@ -24,7 +22,10 @@
           "image": "./assets/images/splash-icon.png",
           "imageWidth": 76
         }
-      ]
+      ],
+      "expo-image",
+      "expo-status-bar",
+      "expo-web-browser"
     ],
     "experiments": {
       "typedRoutes": true,
