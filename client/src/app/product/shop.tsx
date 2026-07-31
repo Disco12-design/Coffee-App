@@ -1,21 +1,21 @@
-import { View, Text, TextInput, TouchableOpacity, Image, ScrollView, ActivityIndicator, Dimensions } from "react-native";
-import React, { useState } from "react";
-import { Product } from "../../../constants/types";
+import {View,Text,TextInput,TouchableOpacity,Image,ActivityIndicator,FlatList,} from "react-native";
+import React, { useState, useEffect } from "react";
 import Header from "../../../components/Header";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { Ionicons } from "@expo/vector-icons";
 import { COLORS } from "../../../constants";
-import { CATEGORY } from "@/assets/assets";
+import { CATEGORY, POPULAR } from "@/assets/assets";
 import ProductCard from "../../../components/ProductCard";
-import { POPULAR } from "@/assets/assets";
 
-const { width } = Dimensions.get("window");
-
-export default function shop() {
+export default function Shop() {
   const [loading, setLoading] = useState(false);
   const [selectedCategory, setSelectedCategory] = useState(2);
   const [searchProduct, setSearchProduct] = useState("");
 
+  // Number of products currently visible
+  const [visibleProducts, setVisibleProducts] = useState(6);
+
+  // Filter products
   const filteredProducts = POPULAR.filter((product) => {
     const matchesSearch = product.name
       .toLowerCase()
@@ -27,18 +27,40 @@ export default function shop() {
     return matchesSearch && matchesCategory;
   });
 
+  // Products to display
+  const displayedProducts = filteredProducts.slice(0, visibleProducts);
+
+  // Reset when category or search changes
+  useEffect(() => {
+    setVisibleProducts(6);
+  }, [selectedCategory, searchProduct]);
+
+  // Load more products
+  const loadMoreProducts = () => {
+    if (visibleProducts < filteredProducts.length) {
+      setLoading(true);
+
+      // Simulate loading delay
+      setTimeout(() => {
+        setVisibleProducts((prev) => prev + 6);
+        setLoading(false);
+      }, 700);
+    }
+  };
+
   return (
     <SafeAreaView className="flex-1 bg-orange-100">
       <Header title="Menu" showBack showCart />
 
+      {/* Search */}
       <View className="items-center">
         <View className="flex-row items-center bg-slate-50 mt-4 py-2 px-2 rounded-full w-[95%] gap-2">
           <Ionicons
             name="search"
             size={20}
             color={COLORS.primary}
-            className="text-xl"
           />
+
           <TextInput
             placeholder="Search"
             placeholderTextColor={COLORS.secondary}
@@ -48,15 +70,15 @@ export default function shop() {
           />
         </View>
 
-        <ScrollView
+        {/* Categories */}
+        <FlatList
           horizontal
+          data={CATEGORY}
+          keyExtractor={(item) => item.id.toString()}
           showsHorizontalScrollIndicator={false}
-          contentContainerStyle={{ paddingRight: 6 }}
-          className="w-full"
-        >
-          {CATEGORY.map((cat) => (
+          contentContainerStyle={{ paddingHorizontal: 10 }}
+          renderItem={({ item: cat }) => (
             <TouchableOpacity
-              key={cat.id}
               onPress={() => setSelectedCategory(cat.id)}
               className="mr-4 items-center mt-3"
             >
@@ -64,7 +86,9 @@ export default function shop() {
                 className="w-20 h-20 rounded-xl justify-center items-center"
                 style={{
                   backgroundColor:
-                    selectedCategory === cat.id ? COLORS.accent : COLORS.surface,
+                    selectedCategory === cat.id
+                      ? COLORS.accent
+                      : COLORS.surface,
                 }}
               >
                 <Image
@@ -77,44 +101,61 @@ export default function shop() {
               <Text
                 className="mt-2 font-medium"
                 style={{
-                  color: selectedCategory === cat.id ? COLORS.secondary : "#555",
+                  color:
+                    selectedCategory === cat.id
+                      ? COLORS.secondary
+                      : "#555",
                 }}
               >
                 {cat.name}
               </Text>
 
-              {/* the underline section of the app */}
               <View
-                className="mt-1 w-10 h-[2px] rounded-full"
+                className="mt-1 h-[2px] rounded-full"
                 style={{
                   width: selectedCategory === cat.id ? 64 : 0,
                   backgroundColor: COLORS.background,
                 }}
               />
             </TouchableOpacity>
-          ))}
-        </ScrollView>
+          )}
+        />
       </View>
 
-      <ScrollView
-        className="flex-1"
-        contentContainerStyle={{ paddingBottom: 40 }}
+      {/* Products */}
+      <FlatList
+        data={displayedProducts}
+        keyExtractor={(item) => item.id.toString()}
+        numColumns={2}
         showsVerticalScrollIndicator={false}
-      >
-        <View>
-          {loading ? (
-            <ActivityIndicator size="large" color={COLORS.primary} className="top-72" />
-          ) : filteredProducts.length === 0 ? (
-            <Text className="text-center mt-10 text-gray-400">No products found</Text>
-          ) : (
-            <View className="mt-5 flex-row flex-wrap justify-between px-2">
-              {filteredProducts.map((product) => (
-                <ProductCard key={product.id} product={product} />
-              ))}
-            </View>
-          )}
-        </View>
-      </ScrollView>
+        contentContainerStyle={{
+          paddingHorizontal: 8,
+          paddingTop: 20,
+          paddingBottom: 40,
+        }}
+        columnWrapperStyle={{
+          justifyContent: "space-between",
+        }}
+        renderItem={({ item }) => (
+          <ProductCard product={item} />
+        )}
+        onEndReached={loadMoreProducts}
+        onEndReachedThreshold={0.3}
+        ListEmptyComponent={
+          <Text className="text-center mt-10 text-gray-400">
+            No products found
+          </Text>
+        }
+        ListFooterComponent={
+          loading ? (
+            <ActivityIndicator
+              size="large"
+              color={COLORS.primary}
+              style={{ marginVertical: 20 }}
+            />
+          ) : null
+        }
+      />
     </SafeAreaView>
   );
 }

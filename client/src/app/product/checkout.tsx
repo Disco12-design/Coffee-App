@@ -120,7 +120,7 @@ export default function Checkout() {
 
         <TouchableOpacity
           onPress={() => setPaymentMethod("cash")}
-          className={`bg-white p-4 rounded-xl mb-4 shadow-sm flex-row items-center border-2 gap-3 ${paymentMethod === "cash" ? "border-primary" : "border-accent"}`}
+          className={`bg-white p-4 rounded-xl mb-4 shadow-sm flex-row items-center border-2 gap-3 ${paymentMethod === "cash" ? "border-primary" : "border-transparent"}`}
         >
           <Ionicons name="cash-outline" size={20} color={(COLORS.accent)} />
           <View className="flex-1 mt-3">
