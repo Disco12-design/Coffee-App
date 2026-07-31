@@ -1,5 +1,5 @@
 import {View,Text,TextInput,TouchableOpacity,Image,ActivityIndicator,FlatList,} from "react-native";
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import Header from "../../../components/Header";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { Ionicons } from "@expo/vector-icons";
@@ -42,7 +42,7 @@ export default function Shop() {
 
       // Simulate loading delay
       setTimeout(() => {
-        setVisibleProducts((prev) => prev + 6);
+        setVisibleProducts((prev) => prev + 4);
         setLoading(false);
       }, 700);
     }
