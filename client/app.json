@@ -18,8 +18,8 @@
       [
         "expo-splash-screen",
         {
-          "backgroundColor": "#208AEF",
-          "image": "./assets/images/splash-icon.png",
+          "backgroundColor": "#4A2C1D",
+          "image": "./assets/coffee-logo.png",
           "imageWidth": 76
         }
       ],

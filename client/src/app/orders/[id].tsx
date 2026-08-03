@@ -23,7 +23,7 @@ function ReceiptDivider() {
   );
 }
 
-// Status → icon + friendly coffee-shop label
+// Status  coffee-shop label
 const STATUS_META: Record<string, { icon: keyof typeof Ionicons.glyphMap; label: string }> = {
   pending: { icon: "hourglass-outline", label: "Order received" },
   processing: { icon: "cafe-outline", label: "Being brewed" },
