@@ -15,13 +15,78 @@ function hexToRgba(hex: string, alpha: number) {
 }
 
 export default function Welcome() {
-
-  const router = useRouter()
+  const router = useRouter();
   return (
     <View
       className="flex-1"
-      style={{ backgroundColor: COLORS.surface }}
+      style={{ backgroundColor: COLORS.surface, overflow: "hidden" }}
     >
+      {/* Soft decorative shapes */}
+      <View
+        pointerEvents="none"
+        style={{
+          position: "absolute",
+          top: -78,
+          right: -58,
+          width: 190,
+          height: 190,
+          borderRadius: 95,
+          backgroundColor: hexToRgba(COLORS.primary, 0.18),
+        }}
+      />
+      <View
+        pointerEvents="none"
+        style={{
+          position: "absolute",
+          top: 214,
+          left: -54,
+          width: 112,
+          height: 112,
+          borderRadius: 56,
+          borderWidth: 1,
+          borderColor: hexToRgba(COLORS.primary, 0.13),
+        }}
+      />
+      <View
+        pointerEvents="none"
+        style={{
+          position: "absolute",
+          bottom: 116,
+          left: -70,
+          width: 210,
+          height: 92,
+          borderTopRightRadius: 120,
+          borderTopLeftRadius: 120,
+          backgroundColor: hexToRgba(COLORS.accent, 0.14),
+        }}
+      />
+      <View
+        pointerEvents="none"
+        style={{
+          position: "absolute",
+          top: 255,
+          right: 20,
+          width: 15,
+          height: 26,
+          borderRadius: 20,
+          backgroundColor: hexToRgba(COLORS.secondary, 0.18),
+          transform: [{ rotate: "35deg" }],
+        }}
+      />
+      <View
+        pointerEvents="none"
+        style={{
+          position: "absolute",
+          top: 283,
+          right: 48,
+          width: 12,
+          height: 21,
+          borderRadius: 20,
+          backgroundColor: hexToRgba(COLORS.accent, 0.45),
+          transform: [{ rotate: "-20deg" }],
+        }}
+      />
+
       {/* Logo / Top Image */}
       <View className="items-center pt-8">
         <Image
@@ -53,10 +118,7 @@ export default function Welcome() {
 
       {/* Description */}
       <View className="absolute top-[50%] left-0 ml-5">
-        <Text
-          className="text-xl font-light"
-          style={{ color: COLORS.primary }}
-        >
+        <Text className="text-xl font-light" style={{ color: COLORS.primary }}>
           Discover your favorite coffee{"\n"}
           and order it exactly how{"\n"}
           you like it.
@@ -102,7 +164,8 @@ export default function Welcome() {
         </View>
       </View>
 
-      <TouchableOpacity onLongPress={()=> router.push("/auth/login")}
+      <TouchableOpacity
+        onPress={() => router.push("/auth/login")}
         className="py-4 mx-5 rounded-2xl items-center"
         style={{ backgroundColor: COLORS.primary }}
       >
@@ -114,7 +177,8 @@ export default function Welcome() {
         </Text>
       </TouchableOpacity>
 
-      <TouchableOpacity onPress={() => router.push("/auth/signup")}
+      <TouchableOpacity
+        onPress={() => router.push("/auth/signup")}
         className="py-4 mx-5 mt-3 mb-6 rounded-2xl items-center"
         style={{ borderWidth: 1.5, borderColor: COLORS.primary }}
       >
