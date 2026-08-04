@@ -3,8 +3,7 @@ import React from "react";
 import { COLORS } from "../../constants";
 import { useRouter } from "expo-router";
 
-// Turns a "#rrggbb" hex string into an "rgba(r,g,b,a)" string so we can
-// layer a translucent coffee-colored fill behind the hero image.
+
 function hexToRgba(hex: string, alpha: number) {
   const clean = hex.replace("#", "");
   const bigint = parseInt(clean, 16);
