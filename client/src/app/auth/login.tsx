@@ -1,195 +1,84 @@
-import { useState } from "react";
-import {KeyboardAvoidingView,Platform,Pressable,ScrollView,StyleSheet,Text,TextInput,View,} from "react-native";
+import { View, Text, Image, TextInput, Pressable, TouchableOpacity } from "react-native";
+import React, { useState } from "react";
 import { SafeAreaView } from "react-native-safe-area-context";
-import { useRouter } from "expo-router";
+import { COLORS } from "../../../constants";
 import { Ionicons } from "@expo/vector-icons";
-import { StatusBar } from "expo-status-bar";
 
-export default function LoginScreen() {
-  const router = useRouter();
-  const [hidden, setHidden] = useState(true);
+export default function login() {
+  const [showPassword, setShowPassword] = useState(false);
+
   return (
-    <SafeAreaView style={styles.screen} edges={["top", "bottom"]}>
-      <StatusBar style="dark" />
-      <KeyboardAvoidingView
-        style={styles.screen}
-        behavior={Platform.OS === "ios" ? "padding" : undefined}
-      >
-        <ScrollView
-          contentContainerStyle={styles.content}
-          keyboardShouldPersistTaps="handled"
-          showsVerticalScrollIndicator={false}
-        >
-          <Pressable
-            onPress={() => router.back()}
-            hitSlop={12}
-            style={styles.back}
-          >
-            <Ionicons name="chevron-back" size={27} color="#1E1714" />
-          </Pressable>
-          <View style={styles.hero}>
-            <Ionicons name="cafe-outline" size={82} color="#91410E" />
-            <Text style={styles.title}>
-              Welcome Back <Text style={styles.heart}>♡</Text>
-            </Text>
-            <Text style={styles.subtitle}>Glad to see you again!</Text>
-          </View>
-          <View style={styles.form}>
-            <Field
-              label="Email Address"
-              icon="mail-outline"
-              placeholder="Enter your email"
-              keyboardType="email-address"
+    <SafeAreaView
+      className="flex-1"
+      edges={["top"]}
+      style={{ backgroundColor: COLORS.surface }}
+    >
+      <View className="flex-1 items-center">
+        <Image
+          source={require("../../../assets/welcome/welcome-1.png")}
+          className="w-[25%] h-[25%]"
+        />
+        <View className="absolute top-1/4 items-center">
+          <Text className="font-extrabold text-3xl">Welcome Back</Text>
+          <Text className="font-extralight text-sm mt-3">Glad to see you again!</Text>
+        </View>
+
+        <View className="absolute top-1/3 mt-14 w-[85%]">
+          <Text className="text-sm font-medium mb-2">Email Address</Text>
+          <View className="relative justify-center">
+            <Ionicons
+              name="mail"
+              size={20}
+              color="#4A2C1D"
+              style={{ position: "absolute", left: 14, zIndex: 1 }}
             />
-            <Text style={styles.label}>Password</Text>
-            <View style={styles.input}>
-              <Ionicons name="lock-closed-outline" size={19} color="#372F2C" />
-              <TextInput
-                style={styles.textInput}
-                placeholder="Enter your password"
-                placeholderTextColor="#998F8A"
-                secureTextEntry={hidden}
-              />
-              <Pressable onPress={() => setHidden(!hidden)}>
-                <Ionicons
-                  name={hidden ? "eye-off-outline" : "eye-outline"}
-                  size={19}
-                  color="#372F2C"
-                />
-              </Pressable>
-            </View>
-            <Pressable style={styles.forgot}>
-              <Text style={styles.forgotText}>Forgot Password?</Text>
-            </Pressable>
+            <TextInput
+              placeholder="Enter your email"
+              placeholderTextColor="#4A2C1D"
+              keyboardType="email-address"
+              autoCapitalize="none"
+              autoCorrect={false}
+              className="w-full h-12 pl-11 pr-4 rounded-xl border border-gray-300 bg-white text-base"
+            />
+          </View>
+
+          <Text className="text-sm font-medium mb-2 mt-4">Password</Text>
+          <View className="relative justify-center">
+            <Ionicons
+              name="lock-closed"
+              size={20}
+              color="#4A2C1D"
+              style={{ position: "absolute", left: 14, zIndex: 1 }}
+            />
+            <TextInput
+              placeholder="Enter your password"
+              placeholderTextColor="#4A2C1D"
+              secureTextEntry={!showPassword}
+              autoCapitalize="none"
+              autoCorrect={false}
+              className="w-full h-12 pl-11 pr-12 rounded-xl border border-gray-300 bg-white text-base"
+            />
             <Pressable
-              style={styles.primary}
-              onPress={() => router.replace("/(tabs)")}
+              onPress={() => setShowPassword((prev) => !prev)}
+              className="absolute right-4"
             >
-              <Ionicons name="cafe-outline" size={20} color="#FFFFFF" />
-              <Text style={styles.primaryText}>Log In</Text>
-            </Pressable>
-            <View style={styles.or}>
-              <View style={styles.line} />
-              <Text style={styles.orText}>or</Text>
-              <View style={styles.line} />
-            </View>
-            <Pressable style={styles.google}>
-              <Text style={styles.googleMark}>G</Text>
-              <Text style={styles.googleText}>Continue with Google</Text>
+              <Ionicons
+                name={showPassword ? "eye-off" : "eye"}
+                size={20}
+                color="#4A2C1D"
+              />
             </Pressable>
           </View>
-          <View style={styles.bottom}>
-            <Text style={styles.bottomText}>Don’t have an account? </Text>
-            <Pressable onPress={() => router.push("./signup")}>
-              <Text style={styles.link}>Sign Up</Text>
-            </Pressable>
+          <View className="items-end mt-5">
+            <Text style={{color:COLORS.accent}}>Forgot password</Text>
           </View>
-        </ScrollView>
-      </KeyboardAvoidingView>
+
+          <TouchableOpacity  className="flex-row gap-2 items-center justify-center mt-8 rounded-xl py-5" style={{backgroundColor:COLORS.primary}}>
+            <Ionicons name="cafe" size={24} color={COLORS.surface}/>
+            <Text style={{color:COLORS.border}}>Log in</Text>
+          </TouchableOpacity>
+        </View>
+      </View>
     </SafeAreaView>
   );
 }
-
-function Field({
-  label,
-  icon,
-  ...props
-}: {
-  label: string;
-  icon: keyof typeof Ionicons.glyphMap;
-  placeholder: string;
-  keyboardType?: "email-address";
-}) {
-  return (
-    <>
-      <Text style={styles.label}>{label}</Text>
-      <View style={styles.input}>
-        <Ionicons name={icon} size={20} color="#372F2C" />
-        <TextInput
-          style={styles.textInput}
-          placeholderTextColor="#998F8A"
-          {...props}
-        />
-      </View>
-    </>
-  );
-}
-const styles = StyleSheet.create({
-  screen: { backgroundColor: "#FFF9F3", flex: 1 },
-  content: { flexGrow: 1, paddingHorizontal: 25, paddingTop: 9 },
-  back: { height: 42, justifyContent: "center", width: 42 },
-  hero: { alignItems: "center", marginTop: 18 },
-  title: {
-    color: "#321B11",
-    fontFamily: "serif",
-    fontSize: 31,
-    fontWeight: "700",
-    marginTop: 14,
-  },
-  heart: { color: "#C57739" },
-  subtitle: { color: "#817671", fontSize: 14, marginTop: 9 },
-  form: { marginTop: 34 },
-  label: { color: "#17120F", fontSize: 13, fontWeight: "700", marginBottom: 9 },
-  input: {
-    alignItems: "center",
-    backgroundColor: "#FFFDFC",
-    borderColor: "#D8C9BE",
-    borderRadius: 10,
-    borderWidth: 1,
-    flexDirection: "row",
-    height: 54,
-    paddingHorizontal: 15,
-  },
-  textInput: { color: "#33211A", flex: 1, fontSize: 14, marginLeft: 13 },
-  forgot: { alignItems: "flex-end", marginTop: 14 },
-  forgotText: { color: "#884016", fontSize: 12, fontWeight: "600" },
-  primary: {
-    alignItems: "center",
-    backgroundColor: "#843B14",
-    borderRadius: 10,
-    flexDirection: "row",
-    height: 57,
-    justifyContent: "center",
-    marginTop: 46,
-  },
-  primaryText: {
-    color: "#FFFFFF",
-    fontSize: 15,
-    fontWeight: "700",
-    marginLeft: 9,
-  },
-  or: {
-    alignItems: "center",
-    flexDirection: "row",
-    gap: 13,
-    marginVertical: 25,
-  },
-  line: { backgroundColor: "#DBCABE", flex: 1, height: 1 },
-  orText: { color: "#4D403A", fontSize: 14 },
-  google: {
-    alignItems: "center",
-    borderColor: "#C7783D",
-    borderRadius: 10,
-    borderWidth: 1,
-    flexDirection: "row",
-    height: 57,
-    justifyContent: "center",
-  },
-  googleMark: {
-    color: "#4285F4",
-    fontSize: 21,
-    fontWeight: "800",
-    marginRight: 12,
-  },
-  googleText: { color: "#30211B", fontSize: 15, fontWeight: "600" },
-  bottom: {
-    alignItems: "center",
-    flexDirection: "row",
-    justifyContent: "center",
-    marginTop: "auto",
-    paddingTop: 32,
-    paddingBottom: 12,
-  },
-  bottomText: { color: "#3B312C", fontSize: 14 },
-  link: { color: "#843B14", fontSize: 14, fontWeight: "700" },
-});
