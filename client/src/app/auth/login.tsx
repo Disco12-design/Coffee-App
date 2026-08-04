@@ -1,4 +1,11 @@
-import { View, Text, Image, TextInput, Pressable, TouchableOpacity } from "react-native";
+import {
+  View,
+  Text,
+  Image,
+  TextInput,
+  Pressable,
+  TouchableOpacity,
+} from "react-native";
 import React, { useState } from "react";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { COLORS } from "../../../constants";
@@ -20,7 +27,9 @@ export default function login() {
         />
         <View className="absolute top-1/4 items-center">
           <Text className="font-extrabold text-3xl">Welcome Back</Text>
-          <Text className="font-extralight text-sm mt-3">Glad to see you again!</Text>
+          <Text className="font-extralight text-sm mt-3">
+            Glad to see you again!
+          </Text>
         </View>
 
         <View className="absolute top-1/3 mt-14 w-[85%]">
@@ -70,13 +79,37 @@ export default function login() {
             </Pressable>
           </View>
           <View className="items-end mt-5">
-            <Text style={{color:COLORS.accent}}>Forgot password</Text>
+            <Text style={{ color: COLORS.accent }}>Forgot password</Text>
           </View>
 
-          <TouchableOpacity  className="flex-row gap-2 items-center justify-center mt-8 rounded-xl py-5" style={{backgroundColor:COLORS.primary}}>
-            <Ionicons name="cafe" size={24} color={COLORS.surface}/>
-            <Text style={{color:COLORS.border}}>Log in</Text>
+          <TouchableOpacity
+            className="flex-row gap-2 items-center justify-center mt-8 rounded-xl py-5"
+            style={{ backgroundColor: COLORS.primary }}
+          >
+            <Ionicons name="cafe" size={24} color={COLORS.surface} />
+            <Text style={{ color: COLORS.border }}>Log in</Text>
           </TouchableOpacity>
+
+          <TouchableOpacity
+            className="flex-row gap-2 items-center justify-center mt-8 rounded-xl py-5"
+            style={{ backgroundColor: COLORS.background }}
+          >
+            <Ionicons name="cafe" size={24} color={COLORS.border} />
+            <Text style={{ color: COLORS.secondary }}>continue with google</Text>
+          </TouchableOpacity>
+
+          <View className="justify-center items-center mt-4 flex-row gap-2">
+            <Text>Don't have an account?</Text>
+            <Pressable
+              onPress={() => {
+                
+              }}
+            >
+              <Text className="font-bold" style={{ color: COLORS.accent }}>
+                Sign Up
+              </Text>
+            </Pressable>
+          </View>
         </View>
       </View>
     </SafeAreaView>
