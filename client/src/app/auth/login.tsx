@@ -7,7 +7,7 @@ import { useRouter } from "expo-router";
 
 export default function login() {
   const [showPassword, setShowPassword] = useState(false);
-  const router = useRouter()
+  const router = useRouter();
 
   return (
     <SafeAreaView
@@ -15,6 +15,16 @@ export default function login() {
       edges={["top"]}
       style={{ backgroundColor: COLORS.surface }}
     >
+      <TouchableOpacity
+        onPress={() => router.back()}
+        className="absolute top-10 ml-5 py-4 px-4 rounded-full  "
+        style={{ backgroundColor: COLORS.accent }}
+      >
+        <Image
+          source={require("../../../assets/welcome/arrow.png")}
+          className="w-4 h-4 "
+        />
+      </TouchableOpacity>
       <View className="flex-1 items-center">
         <Image
           source={require("../../../assets/welcome/welcome-1.png")}
@@ -78,6 +88,7 @@ export default function login() {
           </View>
 
           <TouchableOpacity
+            onPress={() => router.push("/(tabs)")}
             className="flex-row gap-2 items-center justify-center mt-8 rounded-xl py-5"
             style={{ backgroundColor: COLORS.primary }}
           >
@@ -89,7 +100,10 @@ export default function login() {
             className="flex-row gap-2 items-center justify-center mt-8 rounded-xl py-5"
             style={{ backgroundColor: COLORS.background }}
           >
-            <Ionicons name="cafe" size={24} color={COLORS.border} />
+            <Image
+              source={require("../../../assets/welcome/google.png")}
+              className="w-5 h-5"
+            />
             <Text style={{ color: COLORS.secondary }}>
               continue with google
             </Text>

@@ -11,6 +11,7 @@ import { SafeAreaView } from "react-native-safe-area-context";
 import { COLORS } from "../../../constants";
 import { Ionicons } from "@expo/vector-icons";
 import { useRouter } from "expo-router";
+import Header from "../../../components/Header";
 
 export default function signup() {
   const [showPassword, setShowPassword] = useState(false);
@@ -22,7 +23,14 @@ export default function signup() {
       edges={["top"]}
       style={{ backgroundColor: COLORS.surface }}
     >
-      <View className="flex-1 items-center">
+      <TouchableOpacity onPress={()=> router.back()} className="absolute top-10 ml-5 py-4 px-4 rounded-full  " style={{backgroundColor:COLORS.accent}}>
+        <Image
+          source={require("../../../assets/welcome/arrow.png")}
+          className="w-4 h-4 "
+          
+        />
+      </TouchableOpacity>
+      <View className="flex-1 items-center mb-40">
         <Image
           source={require("../../../assets/welcome/welcome-1.png")}
           className="w-[25%] h-[25%]"
@@ -103,20 +111,24 @@ export default function signup() {
           </View>
 
           <TouchableOpacity
+            onPress={() => router.push("/(tabs)")}
             className="flex-row gap-2 items-center justify-center mt-8 rounded-xl py-5"
             style={{ backgroundColor: COLORS.primary }}
           >
             <Ionicons name="cafe" size={24} color={COLORS.surface} />
-            <Text style={{ color: COLORS.border }}>Signin</Text>
+            <Text style={{ color: COLORS.border }}>Sign in</Text>
           </TouchableOpacity>
 
           <TouchableOpacity
             className="flex-row gap-2 items-center justify-center mt-8 rounded-xl py-5"
             style={{ backgroundColor: COLORS.background }}
           >
-            <Ionicons name="cafe" size={24} color={COLORS.border} />
+            <Image
+              source={require("../../../assets/welcome/google.png")}
+              className="w-5 h-5"
+            />
             <Text style={{ color: COLORS.secondary }}>
-              sign in continue with google
+              sign in with google
             </Text>
           </TouchableOpacity>
 

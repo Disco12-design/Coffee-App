@@ -111,7 +111,7 @@ export const POPULAR = [
     ratings: {
       average: 4.4,
     },
-    category: 3,
+    category: 4,
     tag: "New",
     sizes: ["S", "M", "L"],
   },
@@ -359,7 +359,7 @@ export const POPULAR = [
     ratings: {
       average: 4.7,
     },
-    category: 4,
+    category: 2,
     sizes: ["S", "M", "L"],
   },
 ];
