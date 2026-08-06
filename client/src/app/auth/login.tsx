@@ -1,18 +1,13 @@
-import {
-  View,
-  Text,
-  Image,
-  TextInput,
-  Pressable,
-  TouchableOpacity,
-} from "react-native";
+import {View,Text,Image,TextInput,Pressable,TouchableOpacity,} from "react-native";
 import React, { useState } from "react";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { COLORS } from "../../../constants";
 import { Ionicons } from "@expo/vector-icons";
+import { useRouter } from "expo-router";
 
 export default function login() {
   const [showPassword, setShowPassword] = useState(false);
+  const router = useRouter()
 
   return (
     <SafeAreaView
@@ -95,16 +90,14 @@ export default function login() {
             style={{ backgroundColor: COLORS.background }}
           >
             <Ionicons name="cafe" size={24} color={COLORS.border} />
-            <Text style={{ color: COLORS.secondary }}>continue with google</Text>
+            <Text style={{ color: COLORS.secondary }}>
+              continue with google
+            </Text>
           </TouchableOpacity>
 
           <View className="justify-center items-center mt-4 flex-row gap-2">
             <Text>Don't have an account?</Text>
-            <Pressable
-              onPress={() => {
-                
-              }}
-            >
+            <Pressable onPress={() => router.replace("/auth/signup")}>
               <Text className="font-bold" style={{ color: COLORS.accent }}>
                 Sign Up
               </Text>
